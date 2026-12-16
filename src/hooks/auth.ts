@@ -1,6 +1,6 @@
 import type { FastifyReply, FastifyRequest } from "fastify";
 
-export async function authMiddleware(req: FastifyRequest, reply: FastifyReply) {
+export async function authHook(req: FastifyRequest, reply: FastifyReply) {
     const { token } = req.cookies;
 
     if(!token) {
