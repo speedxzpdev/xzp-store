@@ -13,7 +13,12 @@ async function bootstrap() {
     })
 
     app.register(fastifyJwt, {
-        secret: process.env.SECRET_JWT!
+        secret: process.env.SECRET_JWT!,
+
+        cookie: {
+            cookieName: "token",
+            signed: false
+        }
     });
 
     app.register(fastifyCookie);
