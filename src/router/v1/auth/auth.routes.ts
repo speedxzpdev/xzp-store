@@ -1,0 +1,108 @@
+import type { FastifyPluginAsync } from "fastify";
+import { userSchema } from "../../../database/schemas/users.js";
+import { UserCreateType } from "../../../types/routes/createUser.js";
+import { db } from "../../../database/index.js";
+import { eq, or } from "drizzle-orm";
+import { createUser } from "../../../func/createUser.js";
+import { UserLoginType } from "../../../types/routes/login.js";
+import { login } from "../../../func/login.js";
+
+const auth: FastifyPluginAsync = async (app) => {
+    
+    app.post<{ Body: typeof userSchema.$inferInsert }>("/login", {
+        schema: UserLoginType
+    }, async (req, reply) => {
+
+        try {
+            const { email, password } = req.body;
+
+            const userLogin = await login(email, password, reply);
+
+            const token = app.jwt.sign({
+                id: userLogin.id,
+                role: userLogin.role
+            }, {
+                expiresIn: "30m"
+            });
+
+            const refreshToken = app.jwt.sign({
+                id: userLogin.id
+            }, {
+                expiresIn: "7d"
+            });
+
+            reply.setCookie("token", token, {
+                httpOnly: true,
+                secure: process.env.NODE_ENV === "prod",
+                sameSite: "strict",
+                path: "/",
+                maxAge: 30 * 60
+            }).setCookie("refresh_token", refreshToken, {
+                httpOnly: true,
+                secure: process.env.NODE_ENV === "prod",
+                sameSite: "strict",
+                path: "/",
+                maxAge: 7 * 60 * 24
+            }).status(200);
+        } catch(err) {
+            reply.status(500).send({error: "Internal error."});
+            console.log(err);
+        }
+    });
+
+
+
+    app.post<{ Body: typeof userSchema.$inferInsert }>("/createUser", {
+        schema: UserCreateType
+    }, async (req, reply) => {
+        try {
+                const { name, username, password, email } = req.body;
+
+                const [existingUser] = await db.select().from(userSchema).where(
+                    or(
+                        eq(userSchema.email, email),
+                        eq(userSchema.username, username)
+                    )
+                ).limit(1);
+
+                if(existingUser) {
+                    reply.status(409).send({ error: "User Already exists"});
+                    return;
+                }
+
+                const idUser = await createUser(name, username, password, email);
+
+                if(!idUser?.id || !idUser?.role) return reply.status(400)
+
+                const token = app.jwt.sign({
+                    id: idUser.id,
+                    role: idUser.role
+                }, { expiresIn: "30m"});
+
+                const refreshToken = app.jwt.sign({
+                    id: idUser.id
+                }, { expiresIn: "7d" });
+
+                reply.setCookie("token",
+                    token, {
+                        httpOnly: true,
+                        secure: process.env.NODE_ENV === "prod",
+                        sameSite: "strict",
+                        path: "/",
+                        maxAge: 60 * 30
+                    }).setCookie("refresh_token", refreshToken, {
+                        httpOnly: true,
+                        secure: process.env.NODE_ENV === "prod",
+                        sameSite: "strict",
+                        path: "/",
+                        maxAge: 7 * 60 * 24
+                    }).status(200);
+
+        } catch(err) {
+            reply.status(500).send({ erro: "Internal error." });
+            console.log(err);
+        }
+    });
+}
+
+export default auth;
