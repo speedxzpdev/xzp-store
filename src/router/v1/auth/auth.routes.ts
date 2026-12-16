@@ -20,13 +20,18 @@ const auth: FastifyPluginAsync = async (app) => {
 
             const token = app.jwt.sign({
                 id: userLogin.id,
-                role: userLogin.role
+                email: userLogin.email,
+                role: userLogin.role,
+                type: "access"
             }, {
                 expiresIn: "30m"
             });
 
             const refreshToken = app.jwt.sign({
-                id: userLogin.id
+                id: userLogin.id,
+                email: userLogin.email,
+                role: userLogin.role,
+                type: "refresh"
             }, {
                 expiresIn: "7d"
             });
@@ -72,15 +77,20 @@ const auth: FastifyPluginAsync = async (app) => {
 
                 const idUser = await createUser(name, username, password, email);
 
-                if(!idUser?.id || !idUser?.role) return reply.status(400)
+                if(!idUser?.id || !idUser?.role || !idUser.email) return reply.status(400)
 
                 const token = app.jwt.sign({
                     id: idUser.id,
-                    role: idUser.role
+                    email: idUser.email,
+                    role: idUser.role,
+                    type: "access"
                 }, { expiresIn: "30m"});
 
                 const refreshToken = app.jwt.sign({
-                    id: idUser.id
+                    id: idUser.id,
+                    email: idUser.email,
+                    role: idUser.role,
+                    type: "refresh"
                 }, { expiresIn: "7d" });
 
                 reply.setCookie("token",

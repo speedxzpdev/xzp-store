@@ -19,7 +19,8 @@ export const createUser = async (name: string,
 
         const userId= await db.insert(userSchema).values(user).returning({
             id: userSchema.id,
-            role: userSchema.role
+            role: userSchema.role,
+            email: userSchema.email
         });
 
         return userId[0];
