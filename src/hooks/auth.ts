@@ -11,7 +11,11 @@ export async function authHook(req: FastifyRequest, reply: FastifyReply) {
         await req.jwtVerify({
             onlyCookie: true
         });
+
+        if(req.user.type !== "access") {
+            return reply.status(401).send("Is not access token.");
+        }
     } catch {
-        reply.status(401).send({ error: "invalid or expired token." });
+        return reply.status(401).send({ error: "invalid or expired token." });
     }
 }
