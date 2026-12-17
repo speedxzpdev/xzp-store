@@ -6,6 +6,7 @@ import { eq, or } from "drizzle-orm";
 import { createUser } from "../../../func/createUser.js";
 import { UserLoginType } from "../../../types/routes/login.js";
 import { login } from "../../../func/login.js";
+import { refreshToken } from "../../../controllers/auth/refreshToken.js";
 
 const auth: FastifyPluginAsync = async (app) => {
     
@@ -48,7 +49,7 @@ const auth: FastifyPluginAsync = async (app) => {
                 sameSite: "strict",
                 path: "/",
                 maxAge: 7 * 60 * 24
-            }).status(200);
+            }).status(200).send({ message: "Success."});
         } catch(err) {
             reply.status(500).send({error: "Internal error."});
             console.log(err);
@@ -106,13 +107,16 @@ const auth: FastifyPluginAsync = async (app) => {
                         sameSite: "strict",
                         path: "/",
                         maxAge: 7 * 60 * 24
-                    }).status(200);
+                    }).status(200).send({ message: "Success."});
 
         } catch(err) {
             reply.status(500).send({ erro: "Internal error." });
             console.log(err);
         }
     });
+
+
+    app.post("/refreshToken", refreshToken(app))
 }
 
 export default auth;
