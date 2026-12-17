@@ -14,7 +14,7 @@ const v1_routes: FastifyPluginAsync = async (app) => {
     // Rota destinada a funcoes do usuario
     app.register(async (instance) => {
 
-        await instance.register(rateLimit, {
+        instance.register(rateLimit, {
             global: true,
             max: 20,
             timeWindow: "1 minute"
@@ -28,7 +28,7 @@ const v1_routes: FastifyPluginAsync = async (app) => {
 
     // Rota destinada a autentificacao
     app.register(async (instance) => {
-    await instance.register(rateLimit, {
+    instance.register(rateLimit, {
         global: true,
         max: 5,
         timeWindow: "5 minute"

@@ -4,7 +4,7 @@ export const UserCreateType: FastifySchema = {
     body: {
         type: "object",
         required: ["name", "username", "password", "email"],
-        additionalProperties: true,
+        additionalProperties: false,
         properties: {
             name: {
                 type: "string",

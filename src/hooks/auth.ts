@@ -4,7 +4,9 @@ export async function authHook(req: FastifyRequest, reply: FastifyReply) {
     const { token } = req.cookies;
 
     if(!token) {
-        return reply.status(401);
+        return reply.status(401).send({
+        error: "Missing authentication token."
+    });
     }
 
     try {
