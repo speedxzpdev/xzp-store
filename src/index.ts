@@ -5,9 +5,12 @@ import fastifyJwt from "@fastify/jwt";
 import fastifyCookie from "@fastify/cookie";
 import fastifyRateLimit from "@fastify/rate-limit";
 import swaggerPlugin from "./plugins/swagger.js";
+import { handlerErrors } from "./handlers/errors.js";
 
 async function bootstrap() {
     const app = fastify();
+
+    handlerErrors(app);
 
     app.register(swaggerPlugin);
 

@@ -1,0 +1,1 @@
+ALTER TABLE "cart_items" ADD COLUMN "createAt" timestamp DEFAULT now() NOT NULL;
