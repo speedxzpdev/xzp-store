@@ -4,9 +4,12 @@ import routes from "./router/index.js";
 import fastifyJwt from "@fastify/jwt";
 import fastifyCookie from "@fastify/cookie";
 import fastifyRateLimit from "@fastify/rate-limit";
+import swaggerPlugin from "./plugins/swagger.js";
 
 async function bootstrap() {
     const app = fastify();
+
+    app.register(swaggerPlugin);
 
     app.register(fastifyRateLimit, {
         global: false
@@ -34,7 +37,7 @@ async function bootstrap() {
 
     try {
         app.listen({port: Number(process.env.PORT!) || 3000}, (err, adress) => {
-            console.log(`Rodando servidor em ${adress}`)
+            console.log(`Rodando servidor em ${adress}`);
 
             if(err) {
                 console.log(err);
