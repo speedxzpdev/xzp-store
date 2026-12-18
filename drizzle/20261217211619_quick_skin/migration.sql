@@ -1,0 +1,1 @@
+ALTER TABLE "users" ADD COLUMN "money" numeric(15,2);

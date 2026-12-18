@@ -1,0 +1,47 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "066e443b-bdf3-4df9-8d30-e98a33b3b1a6",
+  "prevIds": [
+    "1e042946-2b6f-4e5e-b45a-4ec197183c26"
+  ],
+  "footprints": [
+    {
+      "statementType": "add_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "users",
+        "money"
+      ],
+      "writes": [
+        "s|col|public.users.money",
+        "n|col|public.users.money",
+        "e|col|public.users.money"
+      ],
+      "reads": [
+        "n|tbl|public.users",
+        "n|sch|public"
+      ]
+    }
+  ],
+  "deltas": [
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "users",
+        "name": "money",
+        "type": "numeric(15,2)",
+        "typeSchema": null,
+        "notNull": false,
+        "dimensions": 0,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    }
+  ]
+}

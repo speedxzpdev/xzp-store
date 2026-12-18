@@ -1,0 +1,40 @@
+{
+  "type": "diff",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "4192462f-d203-4ef9-b805-386e9dbe9599",
+  "prevIds": [
+    "066e443b-bdf3-4df9-8d30-e98a33b3b1a6"
+  ],
+  "footprints": [
+    {
+      "statementType": "alter_column",
+      "statementTarget": [
+        "column",
+        "public",
+        "users",
+        "money"
+      ],
+      "writes": [
+        "s|colprop|public.users.money.notNull",
+        "s|colprop|public.users.money.default"
+      ],
+      "reads": [
+        "n|tbl|public.users",
+        "n|sch|public",
+        "n|col|public.users.money"
+      ],
+      "sqlHash": "954b1be2dda2de76"
+    }
+  ],
+  "deltas": [
+    {
+      "op": "alter",
+      "key": "columns\u0000[\"public\",\"users\",\"money\"]",
+      "set": {
+        "notNull": true,
+        "default": "'0'"
+      }
+    }
+  ]
+}
